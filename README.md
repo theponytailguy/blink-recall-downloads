@@ -6,7 +6,7 @@ Download the signed APK from [Releases](https://github.com/theponytailguy/blink-
 
 Open the downloaded APK on your Android device, authorize the browser/file manager as an install source if prompted, and confirm Android's installer. Android developer-verification requirements may add steps. Follow [Google's current installation guidance](https://support.google.com/android/answer/17588095) and keep Play Protect enabled.
 
-The app has no account, advertising, analytics, or network permission. Overlay and notification permissions are optional. Open the [download and help page](https://theponytailguy.github.io/blink-recall-downloads/) for privacy information and installation help.
+The app has no account, advertising, analytics, or network permission. Overlay and notification permissions are optional. Read [privacy and permissions](PRIVACY.md) for storage and background behavior. Installation instructions are included here; the optional static download site is prepared separately for GitHub Pages.
 
 For updates, download a newer APK and install over the existing direct-download version to preserve settings. The first direct release uses a new signing identity: an older AI Studio prototype signed with another key may require uninstalling first, which clears that prototype's settings.
 
