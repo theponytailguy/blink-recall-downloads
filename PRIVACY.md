@@ -8,6 +8,8 @@ Optional overlay access draws a movable timer without reading or recording other
 
 During the same device boot, a restored session uses its monotonic deadline. After a reboot or unavailable boot identity, the last checkpoint restores paused. Force-stop interrupts background operation. There is no automatic reboot restart.
 
+Android’s background scheduler contributes connection-state and reboot permissions for optional reminders. These do not give the app internet access or automatically restart a timer.
+
 The Updates/support actions open your browser. GitHub hosts this repository and downloads and can log requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). This is separate from the offline Android app. The static download site uses no analytics scripts or cookies of its own.
 
 Report problems through [Issues](https://github.com/theponytailguy/blink-recall-downloads/issues). Avoid including private information in public issues.
