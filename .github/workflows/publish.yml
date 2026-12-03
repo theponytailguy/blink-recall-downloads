@@ -29,7 +29,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Install APK verification tools
-        run: sdkmanager 'build-tools;36.0.0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          "${ANDROID_HOME:?ANDROID_HOME is required}/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
+          printf '%s\n' "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Verify exact release bytes and signing identity
         shell: bash
         run: |
