@@ -1,0 +1,21 @@
+Application ID: com.aistudio.blinkrecall.rvkqnm
+Version name: 1.0.1
+Version code: 2
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Blink Recall
+Signer #1 certificate SHA-256 digest: 4dd7286a2405ae2e9c1a47a361a372f7566698f38165a156f7eba4cc21c41d50
+Signer #1 certificate SHA-1 digest: 727006228bba89ba9c89931e64ec66e8700531b6
+Signer #1 certificate MD5 digest: 6dcb99bd49c3efd5a65808a59620197f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 5dd2c118eec428cbdf9de589343eea104bec58663d857947aa8b7fef060174db
+Signer #1 public key SHA-1 digest: f82e375fd266290854158e30e65af0528d0faf00
+Signer #1 public key MD5 digest: 2c72a699e4c214854742341d5f27996b
