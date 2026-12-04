@@ -1,0 +1,165 @@
+# Copy only this workflow to .github/workflows/pages.yml in the PUBLIC downloads repository.
+name: Publish Blink Recall website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - privacy.html
+      - styles.css
+      - release.js
+      - site.js
+      - assets/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Serialize with APK publication so only one Pages deployment runs at a time.
+concurrency:
+  group: public-download-publication
+  cancel-in-progress: false
+
+env:
+  EXPECTED_SIGNER_SHA256: 4dd7286a2405ae2e9c1a47a361a372f7566698f38165a156f7eba4cc21c41d50
+
+jobs:
+  pages:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      actions: read
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure or enable Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        with:
+          enablement: true
+          token: ${{ secrets.PAGES_ENABLEMENT_TOKEN || github.token }}
+      - name: Stage public website and verify published release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == theponytailguy/blink-recall-downloads ]] || { echo 'Wrong public downloads repository.' >&2; exit 1; }
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" == public ]] || { echo 'The downloads repository must be public.' >&2; exit 1; }
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import subprocess
+          import tempfile
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit('Website deployment refused: ' + message)
+
+          ready = json.loads(Path('incoming/READY').read_text())
+          require(ready.get('application_id') == 'com.aistudio.blinkrecall.rvkqnm', 'application ID mismatch')
+          version = ready.get('version_name', '')
+          code = ready.get('version_code')
+          require(re.fullmatch(r'\d+\.\d+\.\d+', version) is not None, 'invalid version')
+          require(type(code) is int and code > 0, 'invalid version code')
+          require(ready.get('tag') == 'v' + version, 'release tag mismatch')
+          filename = f'Blink-Recall-{version}-{code}-universal.apk'
+          require(ready.get('apk') == filename, 'APK filename mismatch')
+          require(re.fullmatch(r'[a-f0-9]{64}', ready.get('sha256', '')) is not None, 'invalid APK checksum')
+          require(ready.get('signing_certificate_sha256') == os.environ['EXPECTED_SIGNER_SHA256'], 'signing identity mismatch')
+          repo = os.environ['GITHUB_REPOSITORY']
+          release = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/tags/{ready["tag"]}'], text=True))
+          require(release.get('draft') is False and release.get('published_at'), 'release is not published')
+          require(release.get('tag_name') == ready['tag'], 'published tag mismatch')
+          public_files = {filename, 'SHA256SUMS', 'signing-certificate.txt', 'RELEASE_NOTES.md'}
+          require({asset['name'] for asset in release['assets']} == public_files and len(release['assets']) == 4, 'unexpected or missing release assets')
+          asset = next(asset for asset in release['assets'] if asset['name'] == filename)
+          download_url = f'https://github.com/{repo}/releases/download/{ready["tag"]}/{filename}'
+          require(asset['browser_download_url'] == download_url and asset['state'] == 'uploaded', 'APK asset URL or state mismatch')
+          # This workflow only reads existing assets. It never creates, edits, or uploads a release.
+          with tempfile.TemporaryDirectory(prefix='blink-pages-', dir=os.environ['RUNNER_TEMP']) as temp:
+              args = ['gh', 'release', 'download', ready['tag'], '--repo', repo, '--dir', temp]
+              for name in sorted(public_files):
+                  args += ['--pattern', name]
+              subprocess.run(args, check=True)
+              for name in public_files:
+                  local = Path('incoming') / name
+                  downloaded = Path(temp) / name
+                  require(local.is_file() and not local.is_symlink(), f'missing regular staging file: {name}')
+                  require(downloaded.read_bytes() == local.read_bytes(), f'published asset differs from verified staging: {name}')
+              apk = Path(temp) / filename
+              digest = hashlib.file_digest(apk.open('rb'), 'sha256').hexdigest()
+              require(digest == ready['sha256'], 'published APK checksum mismatch')
+              require(apk.stat().st_size == asset['size'], 'published APK size mismatch')
+              require((Path(temp) / 'SHA256SUMS').read_text() == f'{digest}  {filename}\n', 'checksum file mismatch')
+              certificate = (Path(temp) / 'signing-certificate.txt').read_text()
+              signers = re.findall(r'^Signer #\d+ certificate SHA-256 digest: ([a-fA-F0-9]{64})$', certificate, re.M)
+              require(signers == [os.environ['EXPECTED_SIGNER_SHA256']], 'published certificate metadata mismatch')
+          # Deliberate allowlist: no APK, source, logs, signing files, or private evidence enters Pages.
+          website_files = [
+              'index.html', 'privacy.html', 'styles.css', 'release.js', 'site.js',
+              'assets/fuji.png', 'assets/app-icon.png', 'assets/fuji-scene.png',
+              'assets/mountain-footer.png', 'assets/widget-capsule.png',
+              'assets/widget-duration-menu.png', 'assets/widget-android.png',
+          ]
+          site = Path('_site')
+          site.mkdir()
+          for name in website_files:
+              source = Path(name)
+              require(source.is_file() and not source.is_symlink(), f'missing regular website file: {name}')
+              destination = site / name
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, destination)
+          (site / '.nojekyll').touch()
+          published = datetime.datetime.fromisoformat(release['published_at'].replace('Z', '+00:00'))
+          metadata = {
+              'published': True,
+              'version': version,
+              'downloadUrl': download_url,
+              'sizeMiB': round(asset['size'] / 1048576, 1),
+              'date': published.astimezone(datetime.timezone.utc).date().isoformat(),
+              'sha256': ready['sha256'],
+              'certificateSha256': ready['signing_certificate_sha256'],
+          }
+          (site / 'release.json').write_text(json.dumps(metadata) + '\n')
+          print(f'Staged {len(website_files)} public website files; verified existing {ready["tag"]} assets.')
+          PY
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for the uploaded Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..20}; do
+            names="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].name')"
+            if printf '%s\n' "$names" | grep -Fxq "$PAGES_ARTIFACT_NAME"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'The uploaded Pages artifact did not become visible in time.' >&2
+          exit 1
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
