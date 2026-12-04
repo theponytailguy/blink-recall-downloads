@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RELEASE_TAG: v1.0.1
-  APK_NAME: Blink-Recall-1.0.1-2-universal.apk
+  RELEASE_TAG: v1.0.2
+  APK_NAME: Blink-Recall-1.0.2-3-universal.apk
   EXPECTED_SIGNER_SHA256: 4dd7286a2405ae2e9c1a47a361a372f7566698f38165a156f7eba4cc21c41d50
 
 jobs:
@@ -81,8 +81,8 @@ jobs:
           manifest = json.loads((folder / 'READY').read_text())
           expected = {
               'application_id': 'com.aistudio.blinkrecall.rvkqnm',
-              'version_name': '1.0.1',
-              'version_code': 2,
+              'version_name': '1.0.2',
+              'version_code': 3,
               'tag': os.environ['RELEASE_TAG'],
               'apk': filename,
               'signing_certificate_sha256': os.environ['EXPECTED_SIGNER_SHA256'],
@@ -103,7 +103,7 @@ jobs:
           stored_certificate = (folder / 'signing-certificate.txt').read_text()
           stored_signers = re.findall(r'^Signer #\d+ certificate SHA-256 digest: ([a-fA-F0-9]{64})$', stored_certificate, re.M)
           require(stored_signers == signers, 'certificate file does not match the APK signer')
-          require(stored_certificate.startswith('Application ID: com.aistudio.blinkrecall.rvkqnm\nVersion name: 1.0.1\nVersion code: 2\n'), 'certificate metadata mismatch')
+          require(stored_certificate.startswith('Application ID: com.aistudio.blinkrecall.rvkqnm\nVersion name: 1.0.2\nVersion code: 3\n'), 'certificate metadata mismatch')
           subprocess.run([str(tools / 'zipalign'), '-c', '-P', '16', '4', str(apk)], check=True)
           badging = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
           package = next((line for line in badging.splitlines() if line.startswith('package: ')), '')
@@ -139,7 +139,7 @@ jobs:
           [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" == public ]] || { echo 'This workflow is for the public downloads repository only.' >&2; exit 1; }
           if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --draft --prerelease --title 'Blink Recall 1.0.1 beta' --notes-file incoming/RELEASE_NOTES.md \
+              --draft --prerelease --title 'Blink Recall 1.0.2 beta' --notes-file incoming/RELEASE_NOTES.md \
               "incoming/$APK_NAME" incoming/SHA256SUMS incoming/signing-certificate.txt incoming/RELEASE_NOTES.md
           fi
           # Never overwrite an existing release. A rerun succeeds only for identical public assets.

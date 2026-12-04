@@ -1,9 +1,9 @@
 {
   "application_id": "com.aistudio.blinkrecall.rvkqnm",
-  "version_name": "1.0.1",
-  "version_code": 2,
-  "tag": "v1.0.1",
-  "apk": "Blink-Recall-1.0.1-2-universal.apk",
-  "sha256": "bfc6731aec4d085c6df2646eaaf0f4226b5d6fa527ebb616c1b99d0699bd6259",
+  "version_name": "1.0.2",
+  "version_code": 3,
+  "tag": "v1.0.2",
+  "apk": "Blink-Recall-1.0.2-3-universal.apk",
+  "sha256": "ebc848bfffd5a11351d5adb20d3cbc943e8de829c83eb34423fb021d6ea12fb3",
   "signing_certificate_sha256": "4dd7286a2405ae2e9c1a47a361a372f7566698f38165a156f7eba4cc21c41d50"
 }

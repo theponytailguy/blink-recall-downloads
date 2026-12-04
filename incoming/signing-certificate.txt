@@ -1,6 +1,6 @@
 Application ID: com.aistudio.blinkrecall.rvkqnm
-Version name: 1.0.1
-Version code: 2
+Version name: 1.0.2
+Version code: 3
 
 Verifies
 Verified using v1 scheme (JAR signing): false

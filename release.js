@@ -10,7 +10,7 @@
     download.href = release.downloadUrl;
     download.textContent = "Download Android APK";
     document.getElementById("version").textContent = `Version ${release.version} · ${release.sizeMiB} MB · Android 8+`;
-    document.getElementById("release-status").textContent = `Version ${release.version}, released ${release.date}. Initial direct-download beta; physical-device and OEM testing is ongoing.`;
+    document.getElementById("release-status").textContent = `Version ${release.version}, released ${release.date}. Direct-download beta; physical-device and OEM testing is ongoing.`;
     document.getElementById("checksum").textContent = release.sha256;
     document.getElementById("certificate").textContent = release.certificateSha256;
   } catch {
