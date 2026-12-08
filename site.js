@@ -30,8 +30,8 @@
     if (scene) {
       const box = scene.getBoundingClientRect();
       const amount = motion.matches || innerWidth < 801 ? 0 : Math.max(-1, Math.min(1, (innerHeight / 2 - box.top - box.height / 2) / innerHeight));
-      scene.querySelector('.showcase-art').style.transform = amount ? `scale(1.035) translateY(${amount * 15}px)` : 'none';
-      scene.querySelector('.showcase-widget').style.transform = amount ? `translateY(${amount * -20}px)` : 'none';
+      // Keep the genuine screenshot registered to the generated device as one plane.
+      scene.querySelector('.showcase-composition').style.transform = amount ? `scale(1.025) translateY(${amount * 10}px)` : 'none';
     }
   }
   function scheduleScroll() {

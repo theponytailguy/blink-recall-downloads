@@ -115,6 +115,7 @@ jobs:
               'assets/fuji.png', 'assets/app-icon.png', 'assets/fuji-scene.png',
               'assets/mountain-footer.png', 'assets/widget-capsule.png',
               'assets/widget-duration-menu.png', 'assets/widget-android.png',
+              'assets/hand-held-iphone-v1.webp',
           ]
           site = Path('_site')
           site.mkdir()
