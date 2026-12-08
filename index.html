@@ -3,75 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf6f1">
-  <meta name="description" content="Turn reading into a recall habit. Explore the research behind active recall and meet Blink Recall, a free, offline Android timer with a small floating widget.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Blink Recall · A little time for active recall.</title>
+  <meta name="description" content="Make a little room for active recall. Blink Recall is a free, offline Android timer with an optional floating widget. No accounts, ads or analytics.">
+  <link rel="canonical" href="https://theponytailguy.github.io/blink-recall-downloads/">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Blink Recall · Read. Pause. Remember.">
-  <meta property="og:description" content="A quieter way to practice active recall. Research, a simple study routine, and a free floating timer for Android.">
+  <meta property="og:title" content="A little time for active recall. · Blink Recall">
+  <meta property="og:description" content="A small, free Android timer for a more deliberate study routine. Offline. No account. Just a little time to recall.">
   <meta property="og:url" content="https://theponytailguy.github.io/blink-recall-downloads/">
   <meta property="og:image" content="https://theponytailguy.github.io/blink-recall-downloads/assets/fuji-scene.png">
-  <meta property="og:image:alt" content="Blink Recall’s illustration of a student overlooking Mount Fuji">
-  <link rel="canonical" href="https://theponytailguy.github.io/blink-recall-downloads/">
-  <link rel="icon" href="assets/app-icon.png" type="image/png">
+  <meta property="og:image:width" content="841">
+  <meta property="og:image:height" content="370">
+  <meta property="og:image:alt" content="A student in headphones taking a quiet pause overlooking Mount Fuji.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
-  <title>Blink Recall · Read. Pause. Remember.</title>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="wrap nav">
-    <a class="brand" href="./" aria-label="Blink Recall home"><img src="assets/app-icon.png" alt="" width="40" height="40">Blink Recall</a>
-    <nav aria-label="Main navigation"><a href="#research">The science</a><a href="#app">The app</a><a class="nav-download" href="#install">Get Blink Recall</a></nav>
-  </header>
-  <main id="main">
-    <section class="wrap hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="small-rule"></span> A little pause. A deeper recall.</p>
-        <h1 id="hero-title">You’ve read it.<br>Now, <em>recall it.</em></h1>
-        <p class="intro">Give what you learn a chance to stay. Blink Recall is a small, floating timer that makes room for a useful part of studying: remembering it yourself.</p>
-        <div class="hero-actions"><a class="button" data-download id="download" href="https://github.com/theponytailguy/blink-recall-downloads/releases/download/v1.0.2/Blink-Recall-1.0.2-3-universal.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>Download for Android</span></a><a class="text-link" href="#research">Why recall works</a></div>
-        <p class="download-meta" id="version">Free · Android 8+ · 2.4 MB · v1.0.2 beta</p>
-        <p class="hero-footnote">No account. No ads. Works offline.</p>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3c4-1 7 0 9 2 2-2 5-3 9-2v16c-4-1-7 0-9 2-2-2-5-3-9-2Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-android" viewBox="0 0 24 24"><path d="m6 5-2-3m14 3 2-3M3 14a9 9 0 0 1 18 0v3H3Z"/><path d="M7.5 11h.01m9 0h.01" stroke-width="2.8"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 13a5 5 0 0 0 10 0" stroke-width="2.2"/></symbol></defs></svg>
+<header class="floating-nav" id="floating-nav" hidden>
+  <a class="nav-brand" href="#main" aria-label="Blink Recall home"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg><span>Blink Recall</span></a>
+  <a class="button download-button button-compact" href="https://github.com/theponytailguy/blink-recall-downloads/releases/download/v1.0.2/Blink-Recall-1.0.2-3-universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg><span>Download for Android</span></a>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="hero-brand">Blink Recall</p>
+    <h1 id="hero-title">A small <svg class="headline-icon" aria-hidden="true"><use href="#i-clock"/></svg> timer.<br>
+      A little more space<br>
+      for <svg class="headline-icon book-icon" aria-hidden="true"><use href="#i-book"/></svg> active recall.</h1>
+    <p class="hero-description">You’ve read it. Now try without looking.<br> A free, offline timer for your next recall session.</p>
+    <div class="hero-action" id="hero-action"><a class="button download-button" href="https://github.com/theponytailguy/blink-recall-downloads/releases/download/v1.0.2/Blink-Recall-1.0.2-3-universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg><span>Download for Android</span></a></div>
+    <p class="hero-meta">Free <span aria-hidden="true">·</span> Android 8+ <span aria-hidden="true">·</span> 2.4 MB</p>
+    <p class="hero-assurance">No account. No ads. Just a little time.</p>
+  </section>
+
+  <figure class="showcase wrap" aria-label="Blink Recall artwork and actual floating widget">
+    <div class="showcase-frame" id="showcase-scene">
+      <img class="showcase-art" src="assets/fuji-scene.png" alt="A student wearing headphones takes a quiet pause on a veranda overlooking Mount Fuji." width="841" height="370" fetchpriority="high">
+      <div class="showcase-widget"><div class="capsule-crop"><img src="assets/widget-capsule.png" alt="The actual Blink Recall widget: a smile-shaped progress ring, 10:00 timer, pause, reset and close controls." width="750" height="1000" fetchpriority="high"></div></div>
+    </div>
+    <figcaption>App artwork + actual Blink Recall widget · Native app render <span aria-hidden="true">·</span> <a href="assets/widget-capsule.png" target="_blank" rel="noopener">View original<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+  </figure>
+
+  <section class="method-section section-space" id="why-recall" aria-labelledby="recall-title">
+    <div class="reading-width">
+      <h2 class="editorial-statement" id="recall-title" data-reading><span>Reading makes it familiar.</span> <span>Recall is finding the words</span> <span>without looking.</span></h2>
+      <p class="section-description">Close the page. Explain the idea in your own words. Then look back and fill in the gaps. That attempt to retrieve what you’ve learned is active recall.</p>
+    </div>
+    <div class="narrow routine" id="routine">
+      <h3>A small routine. At your own pace.</h3>
+      <ol class="routine-list">
+        <li><strong>Read a little.</strong><p>A short section, one concept, a few notes.</p></li>
+        <li><strong>Hide the source.</strong><p>Close the page or look away from the material.</p></li>
+        <li><strong>Make time to recall.</strong><p>Start a short timer. Say or write what you remember.</p></li>
+        <li><strong>Check the gaps.</strong><p>Open the source. Correct and fill in what you missed.</p></li>
+        <li><strong>Return later.</strong><p>Leave a gap, then try retrieving the idea again.</p></li>
+      </ol>
+      <p class="small-note">The attempt is the practice. Simply waiting or closing your eyes isn’t active recall. Five minutes is a practical starting point, not a scientifically established optimum.</p>
+      <details class="exercise-disclosure"><summary>Try a little recall exercise <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+      <div class="recall-exercise" aria-label="A short active recall exercise">
+        <div class="exercise-top"><span>A little recall experiment</span><span id="exercise-step">Read</span></div>
+        <div class="exercise-content">
+          <div id="exercise-read"><span class="note-label">Read this once, at your own pace.</span><p class="exercise-passage">Active recall means bringing an idea to mind <strong>without looking at the source.</strong> After trying, check the source and correct any gaps. Return to the idea later for another attempt.</p><div class="exercise-rule"></div><p class="exercise-helper">Got the gist? Hide the note and explain its three main actions in your own words.</p></div>
+          <div id="exercise-recall" hidden><span class="note-label">The note is out of sight.</span><h3>What were the three actions?</h3><p>Say them aloud, think them through, or jot them below. Making the attempt is the point.</p><label class="sr-only" for="recall-answer">Your recall notes, kept only on this page</label><textarea id="recall-answer" rows="3" placeholder="Here’s what I remember…" autocomplete="off" spellcheck="true"></textarea></div>
+          <div id="exercise-check" hidden><span class="note-label">Now compare with the note.</span><h3>Retrieve. Check. Return.</h3><ul class="check-list"><li>Bring the idea to mind without looking.</li><li>Check the source and correct the gaps.</li><li>Return to it later and try again.</li></ul><p class="exercise-helper">Anything missing? That gives you something concrete to revisit. No score needed.</p><div id="answer-review" hidden><span>Your notes</span><p id="answer-copy"></p></div></div>
+        </div>
+        <div class="exercise-bottom"><button class="button button-dark" id="exercise-action" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Hide the note & recall</span></button><p id="exercise-status" role="status" aria-live="polite">A web exercise, separate from the app. Your notes are never sent anywhere.</p><noscript><p>Look away from the note, recall the three actions, then look back to check.</p></noscript></div>
       </div>
-      <figure class="hero-art">
-        <img class="fuji-scene" src="assets/fuji-scene.png" width="841" height="370" alt="Artwork from Blink Recall: a student with headphones looks across a quiet landscape toward Mount Fuji." fetchpriority="high">
-        <div class="hero-widget"><div class="widget-strip"><img src="assets/widget-capsule.png" width="750" height="1000" alt="Actual Blink Recall widget: a smile-shaped progress ring, 10-minute timer, pause, reset and minimize controls."></div><span class="asset-label">Your little cue to pause.</span></div>
-        <figcaption>App artwork &amp; actual widget render</figcaption>
-      </figure>
-    </section>
+      </details>
+    </div>
+  </section>
 
-    <div class="wrap promise-strip" aria-label="Designed around your study routine"><p>Keep your notes.<br><strong>Change how you use them.</strong></p><p>Read a little.</p><span aria-hidden="true">/</span><p>Look away.</p><span aria-hidden="true">/</span><p>Bring it back.</p></div>
+  <section class="product-section section-space" id="the-app" aria-labelledby="app-title">
+    <div class="reading-width"><h2 class="editorial-statement" id="app-title" data-reading><span>A little timer.</span><br> <span>Right where you’re reading.</span></h2><p class="section-description">Keep a time cue beside your study material. Move it, minimize it, or use the timer inside the app. Make a short session easy to start.</p></div>
+    <div class="gallery wrap" id="product-gallery">
+      <div class="gallery-tabs" aria-label="Widget views" hidden><button id="tab-compact" type="button" data-view="compact">Compact widget</button><button id="tab-duration" type="button" data-view="duration">Duration menu</button><button id="tab-android" type="button" data-view="android">On Android</button></div>
+      <div class="gallery-panel" id="panel-compact"><figure><div class="gallery-stage compact-stage"><div class="capsule-crop"><img src="assets/widget-capsule.png" width="750" height="1000" loading="lazy" alt="Actual compact Blink Recall widget with its 10-minute countdown, progress ring, pause, reset and close controls."></div></div><figcaption><span>Actual Blink Recall widget · Native app render</span><a href="assets/widget-capsule.png" target="_blank" rel="noopener">Full-size original<span class="sr-only"> (opens in a new tab)</span></a></figcaption></figure><p class="gallery-description">A compact, movable cue. Pause, resume, reset, expand or minimize it as you study.</p></div>
+      <div class="gallery-panel" id="panel-duration"><figure><div class="gallery-stage duration-stage"><div class="duration-crop"><img src="assets/widget-duration-menu.png" width="750" height="1000" loading="lazy" alt="Actual native widget duration menu: 1, 3, 5, 10, 15 and 25 minutes, with 10 minutes selected."></div></div><figcaption><span>Actual Blink Recall widget · Native app render</span><a href="assets/widget-duration-menu.png" target="_blank" rel="noopener">Full-size original<span class="sr-only"> (opens in a new tab)</span></a></figcaption></figure><p class="gallery-description">A minute, or a little longer. Choose a duration from the dropdown, or use the stopwatch to count up.</p></div>
+      <div class="gallery-panel" id="panel-android"><figure><div class="gallery-stage android-stage"><img class="android-capture" src="assets/widget-android.png" width="480" height="960" loading="lazy" alt="Full screenshot from the signed Android release, showing the actual 00:30 widget and open duration menu beneath an empty white area."></div><figcaption><span>Actual Android release capture · Blink Recall 1.0.2</span><a href="assets/widget-android.png" target="_blank" rel="noopener">Full-size original<span class="sr-only"> (opens in a new tab)</span></a></figcaption></figure><p class="gallery-description">The real widget running on Android. This is the complete, unaltered release capture.</p></div>
+    </div>
+    <p class="product-note narrow">Countdown or stopwatch. Local completion chimes. Optional vibration and notification controls. Just enough structure for your next attempt.</p>
+  </section>
 
-    <section id="research" class="wrap section research" aria-labelledby="research-title">
-      <div class="section-heading"><p class="eyebrow">The science of remembering</p><h2 id="research-title">Familiar isn’t the same<br>as <em>remembered.</em></h2><p>Rereading makes the words feel familiar. Active recall asks you to bring the ideas back without looking. That effort is part of the learning.</p></div>
-      <div class="evidence-feature">
-        <div class="evidence-story"><span class="journal">Psychological Science · 2006</span><h3>What stayed<br>a week later?</h3><p>In one experiment, students remembered more of a passage after studying it once and practicing recall three times than after studying it four times.</p><a href="https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf">Read Roediger &amp; Karpicke’s study <span class="file-label">PDF</span></a></div>
-        <figure class="study-chart" aria-labelledby="chart-title"><figcaption id="chart-title">Average share of passage ideas recalled after one week</figcaption><div class="chart-row"><div class="bar-caption"><span>Study once + recall three times</span><strong>61<span>%</span></strong></div><div class="bar-track"><span class="bar recall" style="--value:61%"></span></div></div><div class="chart-row"><div class="bar-caption"><span>Study four times</span><strong>40<span>%</span></strong></div><div class="bar-track"><span class="bar restudy" style="--value:40%"></span></div></div><div class="chart-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><p class="chart-note">Experiment 2 · 30 students per one-week group. Study periods lasted 5 minutes; recall periods lasted 10 minutes. Results describe this experiment, not an expected app benefit.</p></figure>
-      </div>
-      <div class="evidence-pair"><article><span class="journal">Science · 2011</span><h3>More than memorizing.</h3><p>In two experiments with science texts, retrieval practice improved later comprehension and inference answers compared with concept mapping.</p><a href="https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Blunt_Science.pdf">Karpicke &amp; Blunt <span class="file-label">PDF</span></a></article><article><span class="journal">Educational Psychology Review · 2021</span><h3>Evidence beyond the lab.</h3><p>A systematic review of 50 classroom experiments, involving 5,374 learners, found benefits across subjects and education levels. Results and contexts varied.</p><a href="https://pdf.poojaagarwal.com/Agarwal_etal_2021_EDPR.pdf">Agarwal, Nunes &amp; Blunt <span class="file-label">PDF</span></a></article></div>
-      <p class="research-note">The research is about retrieval practice. Blink Recall helps you make time for it; the app itself was not evaluated in these studies.</p>
-    </section>
+  <section class="privacy-section section-space" aria-labelledby="privacy-title"><div class="reading-width">
+    <h2 class="editorial-statement" id="privacy-title" data-reading><span>Offline by design.</span><br> <span>Yours by default.</span></h2>
+    <p class="section-description">No accounts, ads or analytics. No internet permission.<br> Preferences and your current timer session stay on your device. Your study time is your own.</p><a class="text-link" href="privacy.html">A little more about privacy</a>
+  </div></section>
 
-    <section id="practice" class="practice-band">
-      <div class="wrap section"><div class="section-heading practice-heading"><p class="eyebrow">Make it a small ritual</p><h2>Read. Recall.<br><em>Check what stuck.</em></h2><p>No new study system to set up. Just a deliberate pause in the one you already have.</p></div>
-        <ol class="practice-steps"><li><span class="step-word">Read</span><h3>Take in one idea.</h3><p>Read a short section of your notes, a textbook, or an article. Give yourself something specific to remember.</p><span class="prompt">“What is this really saying?”</span></li><li><span class="step-word">Recall</span><h3>Hide it. Bring it back.</h3><p>Set a short Blink Recall timer. Look away from the material and explain the idea aloud or write it from memory.</p><span class="prompt">“How would I explain this?”</span></li><li><span class="step-word">Check</span><h3>Find the missing pieces.</h3><p>When the timer finishes, compare your explanation with the source. Correct the gaps, then try recalling it again later.</p><span class="prompt">“What did I miss?”</span></li></ol>
-        <div class="spacing-note"><p><strong>Let some time pass. Come back to it.</strong> Spacing repeated recall attempts supported later retention in a vocabulary-learning experiment. A few minutes is a starting point for your routine, not a scientifically prescribed timer length.</p><a href="https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Bauernschmidt_JEPLMC.pdf">The spacing study <span class="file-label">PDF</span></a></div>
-      </div>
-    </section>
+  <section class="research-section section-space" id="research" aria-labelledby="research-title"><div class="reading-width">
+    <p class="section-label">The research behind retrieval practice</p>
+    <h2 id="research-title">What stays<br> a week later?</h2>
+    <p class="section-description">In one experiment, students who practiced recall remembered more passage ideas a week later than students who repeatedly studied them.</p>
+    <figure class="research-chart"><figcaption>Average share of passage ideas recalled after one week</figcaption>
+      <div class="chart-row"><div class="chart-label">Study once + recall three times</div><div class="bar-track"><div class="chart-bar recall-bar" style="--value:61%"><strong>61<span>%</span></strong></div></div></div>
+      <div class="chart-row"><div class="chart-label">Study four times</div><div class="bar-track"><div class="chart-bar study-bar" style="--value:40%"><strong>40<span>%</span></strong></div></div></div>
+      <div class="chart-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    </figure>
+    <p class="study-context">Roediger & Karpicke (2006), Experiment 2. Thirty students per one-week condition. Study periods lasted 5 minutes; recall periods lasted 10 minutes, so total time was unequal. Immediate testing favored repeated study. These percentages represent recalled ideas, not grades or expected app results.</p>
+    <a class="text-link" href="https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf">Read the original paper (PDF)</a>
+    <div class="research-papers">
+      <article><h3>Beyond remembering words.</h3><p>In two experiments with science texts, retrieval practice improved later comprehension and inference answers compared with concept mapping.</p><a href="https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Blunt_Science.pdf">Karpicke & Blunt, 2011 (PDF)</a></article>
+      <article><h3>A pattern across classrooms.</h3><p>A systematic review of 50 classroom experiments involving 5,374 learners found benefits across subjects and educational levels. Results and contexts varied; not every learner improved.</p><a href="https://pdf.poojaagarwal.com/Agarwal_etal_2021_EDPR.pdf">Agarwal, Nunes & Blunt, 2021 (PDF)</a></article>
+      <article><h3>Leave a gap. Come back to it.</h3><p>Spacing repeated retrieval attempts supported later vocabulary retention. That supports revisiting material, not one ideal timer duration or a universal daily schedule.</p><a href="https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Bauernschmidt_JEPLMC.pdf">Karpicke & Bauernschmidt, 2011 (PDF)</a></article>
+    </div>
+    <p class="research-boundary">These studies examine retrieval practice. Blink Recall helps you make time for it; the app itself was not evaluated in these studies.</p>
+  </div></section>
 
-    <section id="app" class="wrap section app-section" aria-labelledby="app-title">
-      <div class="section-heading"><p class="eyebrow">Meet your recall companion</p><h2 id="app-title">A small widget.<br><em>Room for your thoughts.</em></h2><p>Your reading app stays yours. Blink Recall adds a movable timer to help you pause, retrieve, and return.</p></div>
-      <div class="product-tour">
-        <div class="tour-copy"><div class="tour-options" role="group" aria-label="Explore actual Blink Recall screenshots"><button class="tour-choice" type="button" data-view="compact" aria-pressed="true" aria-controls="tour-figure"><span>Stay in the flow</span><small>One compact row. Pause, reset, or tuck it away.</small></button><button class="tour-choice" type="button" data-view="duration" aria-pressed="false" aria-controls="tour-figure"><span>Find your own rhythm</span><small>Tap the timer to choose a duration.</small></button><button class="tour-choice" type="button" data-view="android" aria-pressed="false" aria-controls="tour-figure"><span>See it on Android</span><small>The widget captured from the signed release.</small></button></div><p class="tour-note">Enable “Display over other apps” to use the floating widget. It doesn’t read or record your screen.</p><div class="tour-originals"><span>Open original screenshots</span><a href="assets/widget-capsule.png">Timer</a><a href="assets/widget-duration-menu.png">Duration menu</a><a href="assets/widget-android.png">Android capture</a></div></div>
-        <figure id="tour-figure" class="tour-figure" data-active="compact"><div class="tour-image-stage"><div class="compact-display" data-panel="compact"><div class="widget-strip"><img src="assets/widget-capsule.png" width="750" height="1000" loading="lazy" alt="Actual running Blink Recall widget with 10:00 on the timer, a peach pause button, reset and minimize."></div><p>Everything you need.<br>In one little line.</p></div><div class="menu-display" data-panel="duration" hidden><img src="assets/widget-duration-menu.png" width="750" height="1000" loading="lazy" alt="Actual duration menu with 1, 3, 5, 10, 15 and 25-minute options; 10 minutes is selected."></div><div class="android-display" data-panel="android" hidden><img src="assets/widget-android.png" width="480" height="960" loading="lazy" alt="Unaltered Android release screenshot showing Blink Recall’s expanded floating widget and duration menu."></div></div><figcaption id="tour-caption" aria-live="polite">Actual Blink Recall widget · Native app render</figcaption></figure>
-      </div>
-      <div class="feature-notes"><article><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>Your time, your pace.</h3><p>Countdown or stopwatch. Pause and resume. A local chime and optional vibration when your countdown ends.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><h3>A little more private.</h3><p>No sign-in, ads, or analytics. The app works offline and keeps preferences and the current timer on your device.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 7h.01M6 7h.01M13 15h5"/></svg><h3>Fits around your notes.</h3><p>Move the optional widget over your reading app. Prefer a clear screen? Use the timer inside Blink Recall instead.</p></article></div>
-    </section>
+  <section class="download-section section-space" id="download" aria-labelledby="download-title"><div class="reading-width">
+    <svg class="closing-mark" aria-hidden="true"><use href="#i-smile"/></svg>
+    <h2 id="download-title">Make a little time<br> to recall.</h2>
+    <p class="section-description">Start with the next thing you study.</p>
+    <a class="button download-button" href="https://github.com/theponytailguy/blink-recall-downloads/releases/download/v1.0.2/Blink-Recall-1.0.2-3-universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg><span>Download for Android</span></a>
+    <p class="download-meta">Free APK · v1.0.2 beta · Approx. 2.4 MB · Android 8+</p>
+    <div class="narrow install-guide"><details><summary>Getting started on Android <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><ol><li><strong>Download the APK on your Android phone.</strong> Open the downloaded file.</li><li><strong>Follow Android’s installation prompts.</strong> If requested, allow your browser or file manager as an installation source.</li><li><strong>Open Blink Recall.</strong> Choose whether to enable the floating widget and notifications. Both are optional.</li></ol><p>Prompts vary by device and region. Some devices may require additional developer verification steps. <a href="https://support.google.com/android/answer/17588095">See current Android guidance.</a></p><p>Using a computer? Open this page on your Android phone to install.</p></div></details></div>
+  </div></section>
 
-    <section id="install" class="download-band" aria-labelledby="install-title"><div class="wrap download-section"><div class="download-heading"><img src="assets/app-icon.png" width="64" height="64" alt="Blink Recall app icon" loading="lazy"><p class="eyebrow">Your next study session</p><h2 id="install-title">Make a little room<br>for <em>recall.</em></h2><p>Free to download. Simple to start.<br>Built for Android 8 and later.</p><a class="button button-peach" data-download href="https://github.com/theponytailguy/blink-recall-downloads/releases/download/v1.0.2/Blink-Recall-1.0.2-3-universal.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>Download for Android</span></a><p class="download-caption">Direct APK download from GitHub · No Play Store needed</p></div><div class="install-guide"><h3>From download to your first recall.</h3><ol><li><strong>Download the APK.</strong><p>Open this page on your Android phone and use the download button.</p></li><li><strong>Open it and tap Install.</strong><p>If Android asks, allow your browser or file manager to install this app. Follow the prompts on your device.</p></li><li><strong>Pick a duration. Start small.</strong><p>Open Blink Recall. Enable the optional floating widget and notifications if you want them, then start your first recall window.</p></li></ol><p class="install-help">Installation prompts vary by Android version and region. <a href="https://support.google.com/android/answer/17588095">Google’s installation guidance</a>. Keep Play Protect enabled.</p></div></div></section>
+  <section class="faq-section section-space" id="questions" aria-labelledby="faq-title"><div class="narrow"><h2 id="faq-title">A few good questions.</h2><div class="faq-list">
+    <details><summary>Is Blink Recall really free?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Yes. The Android APK is free to download and use. There’s no account, subscription, advertising or analytics.</p></div></details>
+    <details><summary>Does it make flashcards or measure my memory?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>No. Blink Recall is a timer and stopwatch that helps you set aside time for your own recall practice. It doesn’t create questions or flashcards, grade answers, track learning history, block other apps, or automatically schedule spaced repetition. Despite the name, it doesn’t detect eye blinking.</p></div></details>
+    <details><summary>Can I use it on an iPhone?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>This release is for Android 8 and newer. There isn’t an iPhone version. The APK won’t install on iOS.</p></div></details>
+    <details><summary>Why does it ask to display over other apps?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>This optional Android permission lets the floating widget stay visible beside your reading material. Blink Recall does not read, inspect or record the contents of other apps. You can use the in-app timer without granting overlay permission.</p></div></details>
+    <details><summary>Does it work offline? Where does my data go?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The app works offline and has no INTERNET permission. Preferences and the current timer session are stored locally on your device. There are no accounts or analytics. <a href="privacy.html">Read the privacy information.</a></p></div></details>
+    <details><summary>Will the timer always alert me in the background?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Android and manufacturer battery restrictions can affect background alerts. This is a beta release, and testing across more physical devices is ongoing. Try a short session on your phone to check how its alerts behave.</p></div></details>
+    <details><summary>Is the app scientifically validated?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The studies linked on this page examine retrieval practice, not Blink Recall. The app helps you make time for the method; it has not itself been evaluated in those studies. No specific timer duration, better grades or memory improvement is guaranteed.</p></div></details>
+    <details><summary>Which release is this, and how can I verify it?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Version 1.0.2 beta, published 4 December 2026. Requires Android 8 or newer. Download size: approximately 2.4 MB. Release metadata was checked on 8 December 2026.</p><p>SHA-256 of the APK:</p><code class="checksum">ebc848bfffd5a11351d5adb20d3cbc943e8de829c83eb34423fb021d6ea12fb3</code><p><a href="https://github.com/theponytailguy/blink-recall-downloads/releases/tag/v1.0.2">Release notes and published files</a> · <a href="release.json">Verified release metadata</a></p></div></details>
 
-    <section class="wrap section faq-section" aria-labelledby="faq-title"><div><p class="eyebrow">A few useful answers</p><h2 id="faq-title">Before you <br><em>begin.</em></h2></div><div class="faq-list"><details><summary>Does Blink Recall teach or test me?</summary><p>It gives your recall practice a time boundary. You choose the material, recall it yourself, and check your answers. The app doesn’t generate questions, grade your memory, or automatically schedule spaced repetition.</p></details><details><summary>Is active recall just rereading with a timer?</summary><p>The key step is retrieving without looking. After reading, hide the material and explain or write what you remember. Then check it and correct the gaps. Simply waiting for a timer or closing your eyes without trying to recall isn’t the same practice.</p></details><details><summary>Is it really free? Does it work on iPhone?</summary><p>Blink Recall is free, with no subscription or account. The APK is for Android phones and tablets running Android 8 or later. APK files don’t install on iPhones or iPads.</p></details><details><summary>Why does the widget need permission?</summary><p>Android requires “Display over other apps” to show the floating timer. That permission is optional; in-app timers work without it. The widget doesn’t inspect other apps. <a href="privacy.html">Read the privacy and permissions details</a>.</p></details><details><summary>Will it work with my screen off?</summary><p>The app supports background countdowns, but Android and manufacturer battery restrictions can affect alerts. This is a beta; physical-device testing is ongoing. Try a short session on your phone before relying on a long background timer.</p></details><details class="release-details"><summary>Release details and download verification</summary><p id="release-status">Version 1.0.2 beta · Released 4 December 2026. Physical-device and manufacturer testing is ongoing.</p><p><a id="notes" href="https://github.com/theponytailguy/blink-recall-downloads/releases/tag/v1.0.2">Release notes and download files</a></p><dl><dt>APK SHA-256</dt><dd><code id="checksum">ebc848bfffd5a11351d5adb20d3cbc943e8de829c83eb34423fb021d6ea12fb3</code></dd><dt>Signing certificate SHA-256</dt><dd><code id="certificate">4dd7286a2405ae2e9c1a47a361a372f7566698f38165a156f7eba4cc21c41d50</code></dd></dl></details></div></section>
-  </main>
-  <footer><img class="footer-mountains" src="assets/mountain-footer.png" width="841" height="100" alt="" loading="lazy"><div class="wrap footer-inner"><a class="brand" href="./"><img src="assets/app-icon.png" width="32" height="32" alt="">Blink Recall</a><p>A little space to remember.</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="https://github.com/theponytailguy/blink-recall-downloads/releases">Releases</a><a href="https://github.com/theponytailguy/blink-recall-downloads/issues">Support</a></nav></div></footer>
-  <script src="release.js" defer></script><script src="site.js" defer></script>
+  </div><p class="support-note">Something else on your mind? <a href="https://github.com/theponytailguy/blink-recall-downloads/issues">Get support on GitHub.</a></p></div></section>
+</main>
+<footer class="site-footer">
+  <a class="footer-brand" href="#main"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg><span>Blink Recall</span></a>
+  <nav aria-label="Footer navigation"><a href="https://github.com/theponytailguy/blink-recall-downloads/releases/download/v1.0.2/Blink-Recall-1.0.2-3-universal.apk">Download APK</a><span aria-hidden="true">·</span><a href="https://github.com/theponytailguy/blink-recall-downloads/releases/tag/v1.0.2">Release notes</a><span aria-hidden="true">·</span><a href="https://github.com/theponytailguy/blink-recall-downloads/issues">Support</a><span aria-hidden="true">·</span><a href="privacy.html">Privacy</a></nav>
+  <p>A little space for what stays with you.</p>
+</footer>
 </body>
 </html>
